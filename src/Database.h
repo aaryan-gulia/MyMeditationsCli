@@ -6,19 +6,22 @@
 
 class Database{
 
+public:
   Database();
+  Database(std::string databaseFile); 
   ~Database();
 
-  void load();
-  void save();
+  const std::vector<Meditation>& getMeditations() const;
+  const Meditation& getMeditationAt(size_t index) const;
 
-  const std::vector<Meditation>& getMeditations();
-  const Meditation& getMeditationAt(size_t index);
   void deleteMeditationAt(size_t index);
-  void setMeditationAt(size_t index, Meditation& meditation);
-  size_t addMeditation(Meditation& meditation);
+  void setMeditationAt(size_t index, Meditation meditation);
+  size_t addMeditation(Meditation meditation);
 
 private:
   std::vector<Meditation> meditations;
   const std::string file = "Database.json";
+
+  bool load();
+  void save() const;
 };
