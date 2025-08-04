@@ -1,8 +1,7 @@
 cmake_minimum_required(VERSION 3.30)
-project(MyMeditationsCli)
+project(MyMeditationsCliLib)
 
-add_executable(${PROJECT_NAME} MyMeditationsCli.cpp)
+add_library(${PROJECT_NAME} MyMeditationsCli.cpp)
 
-target_sources(${PROJECT_NAME} PUBLIC FILE_SET all_modules TYPE CXX_MODULES FILES 
-	Meditation.cppm
-)
+
+target_include_directories(${PROJECT_NAME} PUBLIC . )

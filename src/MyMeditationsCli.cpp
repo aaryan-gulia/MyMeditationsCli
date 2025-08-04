@@ -1,3 +1,5 @@
-import Meditation;
+#include "Meditation.h"
 
-int main() { Meditation meditation; }
+int main() { 
+	Meditation meditation("Hello World", "This is a test"); 
+}
